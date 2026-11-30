@@ -1,5 +1,6 @@
 from django.shortcuts import redirect, render
 from django.utils.text import slugify
+from django.contrib import messages
 
 from .forms import MensagemForm
 from .models import Mensagem, Tag
@@ -19,6 +20,8 @@ def nova_mensagem(request):
         if form.is_valid():
             # 1. Salva título, conteúdo, autor e categoria no banco.
             mensagem = form.save()
+            messages.success(request, "Sua mensagem foi publicada!")
+            return redirect("index")
 
             # 2. Transforma o texto digitado em objetos Tag e associa à mensagem.
             tags_texto = form.cleaned_data["tags"]
